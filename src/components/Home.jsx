@@ -99,17 +99,17 @@ function Home() {
         >
           <div className="max-w-7xl mx-auto flex items-start justify-between gap-3">
             {/* Top-left corner: GitHub, Mail, Instagram & LinkedIn */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <a
                 href="https://github.com/ADR-projects/literary-club-site"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Star this repository on GitHub"
-                className="inline-flex items-center gap-2 rounded border border-ternary/80 bg-[#160f0a]/80 backdrop-blur px-3 py-2 text-xs sm:text-sm text-subtext hover:border-textcolor hover:text-textcolor transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded border border-ternary/80 bg-[#160f0a]/80 backdrop-blur min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 px-2.5 sm:px-3 py-2 text-xs sm:text-sm text-subtext hover:border-textcolor hover:text-textcolor transition-colors"
               >
                 <img src={icons.github} alt="" className="w-4 h-4 sm:w-5 sm:h-5" />
                 <span className="hidden sm:inline">GitHub</span>
-                <img src={icons.star} alt="" className="w-4 h-4" />
+                <img src={icons.star} alt="" className="hidden sm:inline w-4 h-4" />
               </a>
 
               <a
@@ -117,7 +117,7 @@ function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Email GNIT Literary Club"
-                className="inline-flex items-center gap-2 rounded border border-ternary/80 bg-[#160f0a]/80 backdrop-blur px-3 py-2 text-xs sm:text-sm text-subtext hover:border-textcolor hover:text-textcolor transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded border border-ternary/80 bg-[#160f0a]/80 backdrop-blur min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 px-2.5 sm:px-3 py-2 text-xs sm:text-sm text-subtext hover:border-textcolor hover:text-textcolor transition-colors"
               >
                 <img src={icons.mail} alt="" className="w-4 h-4 sm:w-5 sm:h-5" />
                 <span className="hidden sm:inline">Mail</span>
@@ -128,7 +128,7 @@ function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GNIT Literary Club on Instagram"
-                className="inline-flex items-center justify-center rounded-lg border border-ternary/80 bg-[#160f0a]/80 backdrop-blur p-2 hover:border-textcolor transition-colors"
+                className="inline-flex items-center justify-center rounded-lg border border-ternary/80 bg-[#160f0a]/80 backdrop-blur min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 p-2 hover:border-textcolor transition-colors"
               >
                 <img src={icons.instagram} alt="" className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
@@ -138,7 +138,7 @@ function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GNIT Literary Club on LinkedIn"
-                className="inline-flex items-center justify-center rounded-lg border border-ternary/80 bg-[#160f0a]/80 backdrop-blur p-2 hover:border-textcolor transition-colors"
+                className="inline-flex items-center justify-center rounded-lg border border-ternary/80 bg-[#160f0a]/80 backdrop-blur min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 p-2 hover:border-textcolor transition-colors"
               >
                 <img src={icons.linkedin} alt="" className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
@@ -146,7 +146,7 @@ function Home() {
 
             {/* Top-right corner: credit beside Writing a Novel? CTA */}
             <div className="flex flex-wrap items-center justify-end gap-3 shrink-0">
-              <p className="text-[11px] sm:text-xs text-subtext/80 tracking-wide">
+              <p className="hidden sm:block text-xs text-subtext/80 tracking-wide">
                 Built by{' '}
                 <a
                   href="https://github.com/ADR-projects"
@@ -170,9 +170,9 @@ function Home() {
                 href="https://forms.gle/sxJwvQfzxAoGj6fz5"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 sm:gap-3 border border-textcolor/85 bg-[#160f0a]/80 backdrop-blur rounded px-3 py-2 sm:px-4 sm:py-2.5 hover:bg-[#3d2818] transition-all"
+                className="group inline-flex items-center gap-2 sm:gap-3 border border-textcolor/85 bg-[#160f0a]/80 backdrop-blur rounded min-h-[40px] sm:min-h-0 px-3 py-2 sm:px-4 sm:py-2.5 hover:bg-[#3d2818] transition-all"
               >
-                <span className="text-xl sm:text-2xl text-textcolor" aria-hidden="true">
+                <span className="text-lg sm:text-2xl text-textcolor" aria-hidden="true">
                   📖
                 </span>
                 <span className="hidden sm:block border-l border-[#6d4c26] pl-3 text-left">
@@ -201,21 +201,41 @@ function Home() {
             isOverlayOpen ? 'opacity-25' : 'opacity-100'
           }`}
         >
-          <p className="text-xs md:text-sm uppercase tracking-[0.35em] text-[#f5ebd6]/90 mb-2">
+          <p className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.28em] sm:tracking-[0.35em] text-[#f5ebd6]/90 mb-2">
            Home of All Bookworms @ GNIT
           </p>
-          <div className="flex items-center justify-center gap-3.5 sm:gap-5 mb-2.5">
+          <div className="flex items-center justify-center gap-3 sm:gap-5 mb-2">
             <img
               src={branding.logo}
               alt="GNIT Literary Club logo"
               className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-md object-cover"
             />
-            <h1 className="literary-heading-glow text-5xl sm:text-6xl md:text-7xl font-serif tracking-wide text-[#ffd84d]">
+            <h1 className="literary-heading-glow text-4xl sm:text-6xl md:text-7xl font-serif tracking-wide text-[#ffd84d]">
               Literary Club
             </h1>
           </div>
-          <p className="text-sm md:text-base text-[#ead8b8]/95 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm md:text-base text-[#ead8b8]/95 max-w-xl mx-auto">
             A bookshelf for you to explore our club, magazine, team, and events.
+          </p>
+          <p className="sm:hidden text-[11px] text-subtext/75 tracking-wide mt-2">
+            Built by{' '}
+            <a
+              href="https://github.com/ADR-projects"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-textcolor/90 hover:text-textcolor underline underline-offset-2 transition-colors"
+            >
+              ADR
+            </a>{' '}
+            &amp;{' '}
+            <a
+              href="https://github.com/rascal46"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-textcolor/90 hover:text-textcolor underline underline-offset-2 transition-colors"
+            >
+              T
+            </a>
           </p>
         </header>
 

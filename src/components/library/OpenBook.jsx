@@ -44,7 +44,7 @@ function OpenBook({ book, phase, onClose }) {
       }}
     >
       {/* Left-center 3D book spread + right-side detail card */}
-      <div className="open-book-layout w-full max-w-7xl flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-8 pointer-events-none my-auto pb-52 md:pb-0">
+      <div className="open-book-layout w-full max-w-7xl flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 lg:gap-8 pointer-events-none my-auto pb-[48dvh] md:pb-0">
         <div
           className={`open-book-stage pointer-events-auto ${
             isCoverOpen ? 'is-open' : ''
@@ -55,32 +55,32 @@ function OpenBook({ book, phase, onClose }) {
             {/* Stationary right page (cream paper + quote + illustration) */}
             <div className="book-page book-right-page">
               <div className="book-gutter-shadow-right" aria-hidden="true" />
-              <div className="relative z-10 h-full flex flex-col justify-between p-6 md:p-8">
+              <div className="relative z-10 h-full flex flex-col justify-between p-4 sm:p-5 md:p-8">
                 {/* Mobile single-page header */}
-                <div className="md:hidden border-b border-[#d5c3a1] pb-2.5 mb-3">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#7a5c3a]">
+                <div className="md:hidden border-b border-[#d5c3a1] pb-1.5 mb-2">
+                  <p className="text-[9px] uppercase tracking-[0.2em] text-[#7a5c3a]">
                     From the library of GNIT
                   </p>
-                  <p className="font-serif text-lg font-semibold text-[#2b1a10]">
+                  <p className="font-serif text-base font-semibold text-[#2b1a10] leading-tight">
                     {book.title}
                   </p>
                 </div>
 
                 {/* Illustration slot */}
-                <div className="flex-1 flex items-center justify-center my-2 min-h-0">
+                <div className="flex-1 flex items-center justify-center my-1 md:my-2 min-h-0">
                   {book.coverImage ? (
                     <img
                       src={book.coverImage}
                       alt={`${book.title} illustration`}
                       className={
                         book.coverSquare
-                          ? 'w-52 h-52 md:w-60 md:h-60 rounded shadow-md border border-[#cbb793] object-cover'
-                          : 'max-h-56 md:max-h-72 w-auto max-w-full rounded shadow-md border border-[#cbb793] object-cover'
+                          ? 'w-28 h-28 sm:w-36 sm:h-36 md:w-60 md:h-60 rounded shadow-md border border-[#cbb793] object-cover'
+                          : 'max-h-28 sm:max-h-40 md:max-h-72 w-auto max-w-full rounded shadow-md border border-[#cbb793] object-cover'
                       }
                     />
                   ) : (
                     <div
-                      className="w-28 h-28 md:w-32 md:h-32 rounded-full border border-[#cbb793] bg-[#efe2c6] flex items-center justify-center text-6xl shadow-inner"
+                      className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-full border border-[#cbb793] bg-[#efe2c6] flex items-center justify-center text-4xl md:text-6xl shadow-inner"
                       aria-hidden="true"
                     >
                       {book.coverEmoji}
@@ -89,7 +89,7 @@ function OpenBook({ book, phase, onClose }) {
                 </div>
 
                 {/* Italic serif quote */}
-                <blockquote className="font-serif italic text-xs md:text-[15px] leading-relaxed text-[#3a2618] border-t border-[#d8c7a8] pt-3.5">
+                <blockquote className="font-serif italic text-[11px] sm:text-xs md:text-[15px] leading-snug md:leading-relaxed text-[#3a2618] border-t border-[#d8c7a8] pt-2 md:pt-3.5 line-clamp-3 md:line-clamp-none">
                   {book.quote}
                 </blockquote>
               </div>

@@ -14,16 +14,16 @@ import './index.css';
 function SubPageLayout({ children }) {
   return (
     <div className="min-h-screen bg-primary text-subtext flex flex-col">
-      <header className="sticky top-0 z-20 border-b border-ternary bg-statusbars/95 backdrop-blur-md px-6 py-5 shadow-lg">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-20 border-b border-ternary bg-statusbars/95 backdrop-blur-md px-4 py-3.5 sm:px-6 sm:py-5 shadow-lg">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded border border-ternary/80 bg-primary/50 px-4 py-2 text-sm md:text-base uppercase tracking-wider text-textcolor hover:bg-ternary/60 hover:text-[#f5ebd6] transition-colors"
+            className="inline-flex items-center gap-2 rounded border border-ternary/80 bg-primary/50 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm md:text-base uppercase tracking-wider text-textcolor hover:bg-ternary/60 hover:text-[#f5ebd6] transition-colors shrink-0"
           >
             <span aria-hidden="true">←</span>
             <span>Back to Shelf</span>
           </Link>
-          <span className="font-serif text-xl md:text-2xl text-textcolor">
+          <span className="font-serif text-base sm:text-xl md:text-2xl text-textcolor truncate">
             Literary Club - GNIT
           </span>
         </div>

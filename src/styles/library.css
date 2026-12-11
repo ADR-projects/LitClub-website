@@ -2,9 +2,10 @@
 
 .library-room {
   position: relative;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
   border-color: #3d2f1f;
   background-color: #120c08;
   /* CSS gradient fallback when /library/room.jpg is not present */
@@ -12,6 +13,14 @@
     radial-gradient(ellipse at 82% 24%, rgba(239, 191, 4, 0.17) 0%, rgba(239, 191, 4, 0.04) 32%, transparent 62%),
     radial-gradient(ellipse at 18% 35%, rgba(109, 76, 38, 0.3) 0%, transparent 55%),
     linear-gradient(180deg, #160f0a 0%, #24170e 64%, #2c1a0e 86%, #1a0f08 100%);
+}
+
+@media (min-width: 768px) {
+  .library-room {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
 }
 
 /* Optional photo backdrop layered over gradient fallback */
@@ -66,12 +75,19 @@
   background: linear-gradient(180deg, rgba(16, 10, 6, 0.88) 0%, rgba(12, 7, 4, 0.96) 100%);
 }
 
-/* Shelf row perspective */
+/* Shelf row perspective & responsive book height */
 .shelf-row {
   perspective: 1800px;
+  --shelf-base-h: clamp(230px, 41dvh, 320px);
 }
 
-/* Item expands smoothly on hover/focus so neighbors part seamlessly without overlapping */
+@media (min-width: 768px) {
+  .shelf-row {
+    --shelf-base-h: clamp(310px, 57dvh, 500px);
+  }
+}
+
+/* Item expands smoothly on hover/focus (desktop pointer & keyboard) so neighbors part seamlessly */
 .book-spine-item {
   --stagger-step: 65ms;
   --hover-turn-duration: 680ms;
@@ -83,9 +99,25 @@
   transition: width var(--hover-turn-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (max-width: 767px) {
+  .book-spine-item {
+    width: calc(var(--spine-w) * 0.8);
+  }
+  .book-spine-btn {
+    width: calc(var(--spine-w) * 0.8);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .book-spine-item:hover,
   .book-spine-item:focus-within {
+    width: var(--cover-w);
+    z-index: 20;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+  .book-spine-item:has(.book-spine-btn:focus-visible) {
     width: var(--cover-w);
     z-index: 20;
   }
@@ -181,11 +213,20 @@
   box-shadow: inset 0 0 4px rgba(109, 76, 38, 0.12), 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 
-/* Seamless 90-degree turn flush onto the shelf baseline */
-@media (prefers-reduced-motion: no-preference) {
+/* Seamless 90-degree turn flush onto the shelf baseline (desktop hover + keyboard focus) */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .book-spine-item:hover .book-spine-btn,
   .book-spine-item:focus-within .book-spine-btn {
     transform: translateZ(calc(var(--spine-w) * -0.92)) rotateY(-90deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+  .book-spine-btn:focus-visible {
+    transform: translateZ(calc(var(--spine-w) * -0.92)) rotateY(-90deg);
+  }
+  .book-spine-btn:active {
+    transform: scale(0.97);
   }
 }
 
@@ -273,8 +314,8 @@
 
 .open-book-body {
   position: relative;
-  width: 325px;
-  height: 455px;
+  width: min(285px, 84vw);
+  height: clamp(245px, 38dvh, 330px);
   transform-style: preserve-3d;
   transition: transform var(--open-duration, 680ms) cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -398,6 +439,13 @@
   transform: translateY(0);
   transition-delay: var(--card-delay, 260ms);
   pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+  .book-detail-card {
+    overscroll-behavior: contain;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
 }
 
 /* Reduced motion: simple fades without spatial movement */

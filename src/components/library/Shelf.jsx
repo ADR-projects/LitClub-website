@@ -8,8 +8,13 @@ function Shelf({ books, selectedBookId, isDimmed, onSelectBook }) {
         isDimmed ? 'opacity-35 blur-[2px] scale-[0.985]' : 'opacity-100 blur-0 scale-100'
       }`}
     >
-      {/* Horizontal shelf row (scrolls horizontally on narrower viewports) */}
-      <div className="overflow-x-auto pt-4 px-4 md:px-8">
+      {/* Mobile swipe hint */}
+      <p className="md:hidden text-[11px] uppercase tracking-[0.22em] text-subtext/70 text-center pb-1">
+        Swipe shelf to browse · Tap a book
+      </p>
+
+      {/* Horizontal shelf row (scroll-snapped on phones, centered on wide screens) */}
+      <div className="overflow-x-auto snap-x snap-mandatory scroll-smooth pt-2 md:pt-4 px-4 md:px-8">
         <ul
           role="list"
           aria-label="Club books on shelf"

@@ -10,21 +10,24 @@ function BookDetailCard({ book, isVisible, closeBtnRef, onClose }) {
         '--card-delay': `${LIBRARY_TIMINGS.cardRevealDelayMs}ms`,
         '--card-duration': `${LIBRARY_TIMINGS.cardFadeDurationMs}ms`,
       }}
-      className={`book-detail-card pointer-events-auto w-full md:w-[400px] lg:w-[435px] shrink-0 rounded-2xl border border-ternary/85 bg-[#160f0a]/92 backdrop-blur-md text-subtext shadow-2xl p-6 md:p-7 flex flex-col gap-4 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:rounded-b-none max-md:max-h-[46vh] max-md:overflow-y-auto ${
+      className={`book-detail-card pointer-events-auto w-full md:w-[400px] lg:w-[435px] shrink-0 rounded-2xl border border-ternary/85 bg-[#160f0a]/95 backdrop-blur-md text-subtext shadow-2xl p-5 md:p-7 flex flex-col gap-3 md:gap-4 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:rounded-b-none max-md:max-h-[46dvh] max-md:overflow-y-auto ${
         isVisible ? 'is-visible' : ''
       }`}
       onClick={(event) => event.stopPropagation()}
     >
+      {/* Mobile bottom-sheet handle */}
+      <div className="md:hidden w-10 h-1 rounded-full bg-ternary/80 mx-auto -mt-1 shrink-0" aria-hidden="true" />
+
       {/* Header row with title & close button */}
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2
             id="open-book-title"
-            className="font-serif text-2xl md:text-3xl text-textcolor leading-tight"
+            className="font-serif text-xl sm:text-2xl md:text-3xl text-textcolor leading-tight"
           >
             {book.title}
           </h2>
-          <p className="text-sm text-[#e8dcc4]/85 mt-0.5">{book.subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#e8dcc4]/85 mt-0.5">{book.subtitle}</p>
         </div>
 
         <button
@@ -32,7 +35,7 @@ function BookDetailCard({ book, isVisible, closeBtnRef, onClose }) {
           type="button"
           onClick={onClose}
           aria-label={`Close ${book.title}`}
-          className="shrink-0 w-9 h-9 rounded-full border border-ternary bg-statusbars/80 text-textcolor hover:bg-ternary/80 flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-textcolor cursor-pointer"
+          className="shrink-0 w-10 h-10 md:w-9 md:h-9 rounded-full border border-ternary bg-statusbars/80 text-textcolor hover:bg-ternary/80 flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-textcolor cursor-pointer"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>

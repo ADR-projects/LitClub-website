@@ -9,13 +9,13 @@ function BookSpine({
   entranceDurationMs,
   hoverTurnDurationMs,
 }) {
-  const responsiveHeight = `calc(clamp(310px, 57dvh, 500px) * ${book.heightRatio})`;
+  const responsiveHeight = `calc(var(--shelf-base-h) * ${book.heightRatio})`;
   const isLightSpine = book.labelStyle === 'embossed-dark';
   const isPlate = book.labelStyle === 'plate';
 
   return (
     <li
-      className="book-spine-item shrink-0 flex items-end"
+      className="book-spine-item snap-center shrink-0 flex items-end"
       style={{
         '--sibling-index': index + 1,
         '--stagger-step': `${staggerStepMs}ms`,
@@ -51,15 +51,15 @@ function BookSpine({
 
           {/* Spine title: cream bookplate OR direct embossed stacked serif */}
           {isPlate ? (
-            <span className="book-spine-label rounded-[2px] px-2 py-4 my-3 flex items-center justify-center text-center">
-              <span className="font-serif font-medium text-[15px] md:text-[17px] leading-[1.22] tracking-tight">
+            <span className="book-spine-label rounded-[2px] px-1.5 md:px-2 py-3 md:py-4 my-2 md:my-3 flex items-center justify-center text-center">
+              <span className="font-serif font-medium text-[13px] md:text-[17px] leading-[1.2] tracking-tight">
                 {book.spineTitle}
               </span>
             </span>
           ) : (
-            <span className="px-2 py-3 my-auto flex items-center justify-center text-center">
+            <span className="px-1.5 md:px-2 py-2.5 md:py-3 my-auto flex items-center justify-center text-center">
               <span
-                className={`font-serif font-medium text-[15px] md:text-[17px] leading-[1.22] tracking-tight ${
+                className={`font-serif font-medium text-[13px] md:text-[17px] leading-[1.2] tracking-tight ${
                   isLightSpine ? 'text-[#2b1a10]' : 'text-[#f2dfc0]'
                 }`}
               >
