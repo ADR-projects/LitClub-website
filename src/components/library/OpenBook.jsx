@@ -1,0 +1,172 @@
+import { useEffect, useRef } from 'react';
+import { LIBRARY_TIMINGS } from '../../constants/libraryTimings';
+import BookDetailCard from './BookDetailCard';
+
+function OpenBook({ book, phase, onClose }) {
+  const closeBtnRef = useRef(null);
+  const isCoverOpen = phase === 'open';
+  const isExiting = phase === 'returning';
+  const isEntering = phase === 'pulling';
+
+  // Move focus to the detail card's close button when opened
+  useEffect(() => {
+    closeBtnRef.current?.focus();
+  }, [book.id]);
+
+  // Close on ESC
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="open-book-title"
+      className={`open-book-backdrop fixed inset-0 z-50 flex items-start md:items-center justify-center p-4 md:p-8 overflow-y-auto ${
+        isExiting ? 'is-exiting' : ''
+      }`}
+      style={{
+        '--pull-duration': `${LIBRARY_TIMINGS.pullOutDurationMs}ms`,
+        '--open-duration': `${LIBRARY_TIMINGS.coverOpenDurationMs}ms`,
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      {/* Left-center 3D book spread + right-side detail card */}
+      <div className="open-book-layout w-full max-w-7xl flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-8 pointer-events-none my-auto pb-52 md:pb-0">
+        <div
+          className={`open-book-stage pointer-events-auto ${
+            isCoverOpen ? 'is-open' : ''
+          } ${isEntering ? 'is-pulling' : ''} ${isExiting ? 'is-returning' : ''}`}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div className="open-book-body">
+            {/* Stationary right page (cream paper + quote + illustration) */}
+            <div className="book-page book-right-page">
+              <div className="book-gutter-shadow-right" aria-hidden="true" />
+              <div className="relative z-10 h-full flex flex-col justify-between p-6 md:p-8">
+                {/* Mobile single-page header */}
+                <div className="md:hidden border-b border-[#d5c3a1] pb-2.5 mb-3">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#7a5c3a]">
+                    From the library of GNIT
+                  </p>
+                  <p className="font-serif text-lg font-semibold text-[#2b1a10]">
+                    {book.title}
+                  </p>
+                </div>
+
+                {/* Illustration slot */}
+                <div className="flex-1 flex items-center justify-center my-2">
+                  {book.coverImage ? (
+                    <img
+                      src={book.coverImage}
+                      alt={`${book.title} illustration`}
+                      className="max-h-44 md:max-h-56 w-auto rounded shadow-md border border-[#cbb793] object-cover"
+                    />
+                  ) : (
+                    <div
+                      className="w-28 h-28 md:w-32 md:h-32 rounded-full border border-[#cbb793] bg-[#efe2c6] flex items-center justify-center text-6xl shadow-inner"
+                      aria-hidden="true"
+                    >
+                      {book.coverEmoji}
+                    </div>
+                  )}
+                </div>
+
+                {/* Italic serif quote */}
+                <blockquote className="font-serif italic text-xs md:text-[15px] leading-relaxed text-[#3a2618] border-t border-[#d8c7a8] pt-3.5">
+                  {book.quote}
+                </blockquote>
+              </div>
+            </div>
+
+            {/* Rotating front cover (rotates open on desktop to reveal left cream page) */}
+            <div className="book-cover-leaf">
+              {/* Front cover face (CSS-generated) */}
+              <div
+                className="book-cover-front flex flex-col justify-between p-6 md:p-7 text-center"
+                style={{ backgroundColor: book.spineColor }}
+              >
+                <div className="border border-textcolor/45 h-full rounded-sm p-5 flex flex-col justify-between">
+                  <span className="text-[11px] uppercase tracking-[0.25em] text-textcolor/80">
+                    GNIT Literary Club
+                  </span>
+
+                  <div className="space-y-3.5 my-auto">
+                    {book.coverImage ? (
+                      <img
+                        src={book.coverImage}
+                        alt=""
+                        className="w-28 h-36 mx-auto object-cover rounded-sm border border-textcolor/40 shadow-md"
+                      />
+                    ) : (
+                      <div
+                        className="w-20 h-20 mx-auto rounded-full border border-textcolor/45 bg-black/20 flex items-center justify-center text-4xl"
+                        aria-hidden="true"
+                      >
+                        {book.coverEmoji}
+                      </div>
+                    )}
+                    <h3 className="font-serif text-2xl md:text-[26px] text-textcolor leading-snug">
+                      {book.title}
+                    </h3>
+                    <p className="text-sm text-[#f5ebd6]/85">{book.subtitle}</p>
+                  </div>
+
+                  <span className="text-[10px] uppercase tracking-[0.28em] text-[#f5ebd6]/75 border-t border-textcolor/30 pt-2.5">
+                    {book.editionLabel}
+                  </span>
+                </div>
+              </div>
+
+              {/* Inside-left cream page (visible once cover opens) */}
+              <div className="book-page book-cover-back">
+                <div className="book-gutter-shadow-left" aria-hidden="true" />
+                <div className="relative z-10 h-full flex flex-col justify-between p-6 md:p-8 text-center">
+                  <p className="text-[11px] uppercase tracking-[0.25em] text-[#7a5c3a]">
+                    From the library of
+                  </p>
+
+                  <div className="my-auto space-y-3.5 border-y border-[#d5c3a1] py-7">
+                    <p className="font-serif text-xs uppercase tracking-[0.2em] text-[#6d4c26]">
+                      GNIT Literary Club
+                    </p>
+                    <p className="font-serif text-2xl md:text-[26px] text-[#2b1a10] leading-snug">
+                      {book.title}
+                    </p>
+                    <p className="text-sm text-[#5c4028]">{book.subtitle}</p>
+                  </div>
+
+                  <p className="text-[11px] uppercase tracking-[0.25em] text-[#7a5c3a]">
+                    Volume {String(book.order).padStart(2, '0')} · {book.editionLabel}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right-side detail card (bottom sheet on mobile) */}
+        <BookDetailCard
+          book={book}
+          isVisible={isCoverOpen}
+          closeBtnRef={closeBtnRef}
+          onClose={onClose}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default OpenBook;

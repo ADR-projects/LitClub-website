@@ -1,0 +1,42 @@
+import { LIBRARY_TIMINGS } from '../../constants/libraryTimings';
+import BookSpine from './BookSpine';
+
+function Shelf({ books, selectedBookId, isDimmed, onSelectBook }) {
+  return (
+    <div
+      className={`relative z-10 w-full transition-all duration-300 ${
+        isDimmed ? 'opacity-35 blur-[2px] scale-[0.985]' : 'opacity-100 blur-0 scale-100'
+      }`}
+    >
+      {/* Horizontal shelf row (scrolls horizontally on narrower viewports) */}
+      <div className="overflow-x-auto pt-4 px-4 md:px-8">
+        <ul
+          role="list"
+          aria-label="Club books on shelf"
+          className="shelf-row flex items-end justify-start xl:justify-center gap-1.5 md:gap-2 min-w-max mx-auto list-none p-0 m-0"
+        >
+          {books.map((book, index) => (
+            <BookSpine
+              key={book.id}
+              book={book}
+              index={index}
+              isSelected={selectedBookId === book.id}
+              onSelect={onSelectBook}
+              staggerStepMs={LIBRARY_TIMINGS.spineStaggerStepMs}
+              entranceDurationMs={LIBRARY_TIMINGS.spineEntranceDurationMs}
+              hoverTurnDurationMs={LIBRARY_TIMINGS.hoverTurnDurationMs}
+            />
+          ))}
+        </ul>
+      </div>
+
+      {/* Wooden shelf plank */}
+      <div className="library-wood-floor h-9 md:h-11 w-full" aria-hidden="true" />
+
+      {/* Lifted shelf under-space */}
+      <div className="library-under-shelf h-5 md:h-8 w-full" aria-hidden="true" />
+    </div>
+  );
+}
+
+export default Shelf;

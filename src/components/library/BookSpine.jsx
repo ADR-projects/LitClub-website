@@ -1,0 +1,139 @@
+import { BookOpen } from 'lucide-react';
+
+function BookSpine({
+  book,
+  index,
+  isSelected,
+  onSelect,
+  staggerStepMs,
+  entranceDurationMs,
+  hoverTurnDurationMs,
+}) {
+  const responsiveHeight = `calc(clamp(280px, 53dvh, 455px) * ${book.heightRatio})`;
+  const isLightSpine = book.labelStyle === 'embossed-dark';
+  const isPlate = book.labelStyle === 'plate';
+
+  return (
+    <li
+      className="book-spine-item shrink-0 flex items-end"
+      style={{
+        '--sibling-index': index + 1,
+        '--stagger-step': `${staggerStepMs}ms`,
+        '--entrance-duration': `${entranceDurationMs}ms`,
+        '--hover-turn-duration': `${hoverTurnDurationMs}ms`,
+        '--spine-w': `${book.spineWidth}px`,
+        '--cover-w': '260px',
+      }}
+    >
+      <button
+        type="button"
+        onClick={() => onSelect(book)}
+        aria-label={`Open ${book.title}: ${book.subtitle}`}
+        aria-pressed={isSelected}
+        style={{ height: responsiveHeight }}
+        className={`book-spine-btn cursor-pointer text-left select-none ${
+          isSelected ? 'is-selected' : ''
+        }`}
+      >
+        {/* Front spine face */}
+        <span
+          className="book-spine-front flex flex-col justify-between py-4 px-2"
+          style={{ backgroundColor: book.spineColor }}
+        >
+          {/* Top white page-block bevel */}
+          <span className="book-spine-pages-top" aria-hidden="true" />
+
+          {/* Top double gilt band */}
+          <span
+            className={`book-spine-band block w-full ${isLightSpine ? 'is-dark-band' : ''}`}
+            aria-hidden="true"
+          />
+
+          {/* Spine title: cream bookplate OR direct embossed stacked serif */}
+          {isPlate ? (
+            <span className="book-spine-label rounded-[2px] px-2 py-4 my-3 flex items-center justify-center text-center">
+              <span className="font-serif font-medium text-[15px] md:text-[17px] leading-[1.22] tracking-tight">
+                {book.spineTitle}
+              </span>
+            </span>
+          ) : (
+            <span className="px-2 py-3 my-auto flex items-center justify-center text-center">
+              <span
+                className={`font-serif font-medium text-[15px] md:text-[17px] leading-[1.22] tracking-tight ${
+                  isLightSpine ? 'text-[#2b1a10]' : 'text-[#f2dfc0]'
+                }`}
+              >
+                {book.spineTitle}
+              </span>
+            </span>
+          )}
+
+          {/* Book icon + bottom gilt band */}
+          <span className="flex flex-col items-center gap-2.5 mt-auto" aria-hidden="true">
+            <BookOpen
+              className={`w-4 h-4 ${isLightSpine ? 'text-[#5b432c]' : 'text-textcolor/85'}`}
+              strokeWidth={1.75}
+            />
+            <span
+              className={`book-spine-band block w-full ${isLightSpine ? 'is-dark-band' : ''}`}
+            />
+          </span>
+        </span>
+
+        {/* Attached 3D front cover that turns flush into place on hover */}
+        <span
+          aria-hidden="true"
+          className="book-spine-cover-face flex flex-col justify-between p-5 text-center"
+          style={{ backgroundColor: book.spineColor }}
+        >
+          {/* Matching top white page-edge strip across the turned cover */}
+          <span className="book-cover-pages-top" />
+
+          <span className="h-full flex flex-col justify-between pt-2 pb-1">
+            {/* Large serif title */}
+            <span
+              className={`font-serif text-xl md:text-2xl leading-tight px-1 ${
+                isLightSpine ? 'text-[#2b1a10]' : 'text-textcolor'
+              }`}
+            >
+              {book.title}
+            </span>
+
+            {/* Framed cover illustration */}
+            <span className="my-3 flex-1 min-h-0 flex items-center justify-center">
+              {book.coverImage ? (
+                <span className="w-full h-full max-h-56 border-2 border-[#d8c4a0]/80 bg-[#f6ebd4] p-1 shadow-md overflow-hidden block">
+                  <img
+                    src={book.coverImage}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                </span>
+              ) : (
+                <span className="w-full h-full max-h-52 border-2 border-[#d8c4a0]/75 bg-[#f5ead4]/95 p-3 flex flex-col items-center justify-center gap-2 shadow-inner">
+                  <span className="text-5xl">{book.coverEmoji}</span>
+                  <span className="font-serif text-xs text-[#4a321d] leading-snug">
+                    {book.subtitle}
+                  </span>
+                </span>
+              )}
+            </span>
+
+            {/* Bottom edition label flanked by rules */}
+            <span
+              className={`flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] ${
+                isLightSpine ? 'text-[#3d2817]/85' : 'text-[#f5ebd6]/85'
+              }`}
+            >
+              <span className="h-px w-4 bg-current opacity-50" />
+              <span>{book.editionLabel}</span>
+              <span className="h-px w-4 bg-current opacity-50" />
+            </span>
+          </span>
+        </span>
+      </button>
+    </li>
+  );
+}
+
+export default BookSpine;

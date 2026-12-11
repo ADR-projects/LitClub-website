@@ -1,88 +1,75 @@
-import { achievements, contests } from '../assets/assets'
+import { achievements, contests } from '../assets/assets';
 
 function Showcase() {
   return (
-    <div>
-      
+    <div className="space-y-20">
       {/* ACHIEVEMENTS */}
-      <section className="mb-20">
-        <h2 className="text-4xl font-serif text-textcolor mb-12 text-center">
+      <section>
+        <h2 className="text-4xl md:text-5xl font-serif text-textcolor mb-12 text-center">
           Achievements
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {achievements.map((item, index) => (
-            <div
+            <a
               key={index}
-              className="bg-primary border border-[#3d2f1f] hover:border-textcolor transition-colors"
+              href={item.onClick}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-[#160f0a] border border-[#3d2f1f] hover:border-textcolor hover:-translate-y-1 transition-all duration-200 overflow-hidden shadow-lg group block"
             >
-              <div className="aspect-video bg-[#2a1f15] flex items-center justify-center border-b border-[#3d2f1f]">
+              <div className="aspect-[4/3] bg-[#2a1f15] overflow-hidden border-b border-[#3d2f1f]">
                 <img
                   src={item.imgLink}
-                  alt="achievement"
-                  className="aspect-square h-max"
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
 
-              <div className="p-6">
-                <h3 className="text-xl font-serif text-textcolor mb-2">
-                  {item.title}
-                </h3>
-
-                <div className="text-sm text-[#a68f6f] mb-3">
-                  {item.date}
-                </div>
-
-                <p className="text-subtext text-sm leading-relaxed">
-                  {item.description}
-                </p>
+              <div className="p-7">
+                <h3 className="text-2xl font-serif text-textcolor mb-2">{item.title}</h3>
+                <div className="text-sm text-[#a68f6f] mb-3">{item.date}</div>
+                <p className="text-subtext text-base leading-relaxed">{item.description}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>
-
 
       {/* CLUB CONTESTS */}
       <section>
-        <h2 className="text-4xl font-serif text-textcolor mb-12 text-center">
+        <h2 className="text-4xl md:text-5xl font-serif text-textcolor mb-12 text-center">
           Club Contests
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {contests.map((item, index) => (
-            <div
+            <a
               key={index}
-              className="bg-primary border border-[#3d2f1f] hover:border-textcolor transition-colors"
+              href={item.onClick}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-[#160f0a] border border-[#3d2f1f] hover:border-textcolor hover:-translate-y-1 transition-all duration-200 overflow-hidden shadow-lg group block"
             >
-              <div className="aspect-video bg-[#2a1f15] flex items-center justify-center border-b border-[#3d2f1f]">
+              <div className="aspect-[4/3] bg-[#2a1f15] overflow-hidden border-b border-[#3d2f1f]">
                 <img
                   src={item.imgLink}
-                  alt="contest"
-                  className="aspect-square h-max"
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
 
-              <div className="p-6">
-                <h3 className="text-xl font-serif text-textcolor mb-2">
-                  {item.title}
-                </h3>
-
-                <div className="text-sm text-[#a68f6f] mb-3">
-                  {item.date}
-                </div>
-
-                <p className="text-subtext text-sm leading-relaxed">
-                  {item.description}
-                </p>
+              <div className="p-7">
+                <h3 className="text-2xl font-serif text-textcolor mb-2">{item.title}</h3>
+                <div className="text-sm text-[#a68f6f] mb-3">{item.date}</div>
+                <p className="text-subtext text-base leading-relaxed">{item.description}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>
-
     </div>
-  )
+  );
 }
 
-export default Showcase
+export default Showcase;
