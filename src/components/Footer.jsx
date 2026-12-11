@@ -1,4 +1,4 @@
-import { assets } from '../assets/assets';
+import { branding, icons } from '../assets/assets';
 
 function Footer() {
   return (
@@ -7,9 +7,9 @@ function Footer() {
         {/* Club Info */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
           <img
-            src={assets.logo}
+            src={branding.logo}
             alt="GNIT Literary Club logo"
-            className="w-9 h-9 rounded-full mb-2 object-cover border border-ternary"
+            className="w-9 h-9 rounded-md mb-2 object-cover"
           />
           <span className="text-2xl font-serif text-textcolor">Literary Club</span>
           <p className="text-sm text-subtext mt-0.5">Guru Nanak Institute of Technology</p>
@@ -26,7 +26,7 @@ function Footer() {
               aria-label="LinkedIn"
               className="hover:opacity-80 transition-opacity"
             >
-              <img src={assets.linkedin} alt="" className="w-5 sm:w-6" />
+              <img src={icons.linkedin} alt="" className="w-5 sm:w-6" />
             </a>
 
             <a
@@ -36,7 +36,7 @@ function Footer() {
               aria-label="Email Literary Club"
               className="hover:opacity-80 transition-opacity"
             >
-              <img src={assets.mail} alt="" className="w-5 sm:w-6" />
+              <img src={icons.mail} alt="" className="w-5 sm:w-6" />
             </a>
 
             <a
@@ -46,7 +46,7 @@ function Footer() {
               aria-label="Instagram"
               className="hover:opacity-80 transition-opacity"
             >
-              <img src={assets.ig} alt="" className="w-5 sm:w-6" />
+              <img src={icons.instagram} alt="" className="w-5 sm:w-6" />
             </a>
 
             <a
@@ -59,31 +59,53 @@ function Footer() {
             </a>
           </div>
 
-          {/* Write a Novel CTA */}
-          <a
-            href="https://forms.gle/sxJwvQfzxAoGj6fz5"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 border border-textcolor rounded-xl px-5 py-3.5 w-[280px] hover:bg-[#3d2818] transition-all"
-          >
-            <span className="text-3xl text-textcolor" aria-hidden="true">
-              📖
-            </span>
-            <div className="flex-1 border-l border-[#6d4c26] pl-4">
-              <div className="text-base text-textcolor font-semibold">Writing a Novel?</div>
-              <div className="text-sm text-[#a68f6f]">Let us know</div>
-            </div>
-            <span
-              className="text-2xl text-textcolor group-hover:translate-x-1 transition-transform"
-              aria-hidden="true"
+          {/* Write a Novel CTA + credit */}
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-4">
+            <p className="text-xs text-subtext/80 tracking-wide">
+              Built by{' '}
+              <a
+                href="https://github.com/ADR-projects"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-textcolor/90 hover:text-textcolor underline underline-offset-2 transition-colors"
+              >
+                ADR
+              </a>{' '}
+              &amp;{' '}
+              <a
+                href="https://github.com/rascal46"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-textcolor/90 hover:text-textcolor underline underline-offset-2 transition-colors"
+              >
+                T
+              </a>
+            </p>
+            <a
+              href="https://forms.gle/sxJwvQfzxAoGj6fz5"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 border border-textcolor rounded px-5 py-3.5 w-[280px] hover:bg-[#3d2818] transition-all"
             >
-              →
-            </span>
-          </a>
+              <span className="text-3xl text-textcolor" aria-hidden="true">
+                📖
+              </span>
+              <div className="flex-1 border-l border-[#6d4c26] pl-4">
+                <div className="text-base text-textcolor font-semibold">Writing a Novel?</div>
+                <div className="text-sm text-[#a68f6f]">Let us know</div>
+              </div>
+              <span
+                className="text-2xl text-textcolor group-hover:translate-x-1 transition-transform"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <p className="text-center text-xs text-subtext/80 pb-4">
+      <p className="text-center text-xs text-subtext/80 pb-5">
         Copyright © 2025 GNIT Literary Club - All Rights Reserved.
       </p>
     </footer>

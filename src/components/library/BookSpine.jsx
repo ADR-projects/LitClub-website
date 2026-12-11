@@ -9,7 +9,7 @@ function BookSpine({
   entranceDurationMs,
   hoverTurnDurationMs,
 }) {
-  const responsiveHeight = `calc(clamp(280px, 53dvh, 455px) * ${book.heightRatio})`;
+  const responsiveHeight = `calc(clamp(310px, 57dvh, 500px) * ${book.heightRatio})`;
   const isLightSpine = book.labelStyle === 'embossed-dark';
   const isPlate = book.labelStyle === 'plate';
 
@@ -22,7 +22,7 @@ function BookSpine({
         '--entrance-duration': `${entranceDurationMs}ms`,
         '--hover-turn-duration': `${hoverTurnDurationMs}ms`,
         '--spine-w': `${book.spineWidth}px`,
-        '--cover-w': '260px',
+        '--cover-w': '248px',
       }}
     >
       <button
@@ -83,13 +83,13 @@ function BookSpine({
         {/* Attached 3D front cover that turns flush into place on hover */}
         <span
           aria-hidden="true"
-          className="book-spine-cover-face flex flex-col justify-between p-5 text-center"
+          className="book-spine-cover-face flex flex-col justify-between p-4 text-center"
           style={{ backgroundColor: book.spineColor }}
         >
           {/* Matching top white page-edge strip across the turned cover */}
           <span className="book-cover-pages-top" />
 
-          <span className="h-full flex flex-col justify-between pt-2 pb-1">
+          <span className="h-full flex flex-col justify-between pt-1.5 pb-0.5">
             {/* Large serif title */}
             <span
               className={`font-serif text-xl md:text-2xl leading-tight px-1 ${
@@ -99,10 +99,18 @@ function BookSpine({
               {book.title}
             </span>
 
-            {/* Framed cover illustration */}
-            <span className="my-3 flex-1 min-h-0 flex items-center justify-center">
+            {/* Cover illustration slot (square when book.coverSquare is set, tall portrait otherwise) */}
+            <span
+              className={`my-2.5 flex-1 min-h-0 flex justify-center ${
+                book.coverSquare ? 'items-center' : 'items-stretch'
+              }`}
+            >
               {book.coverImage ? (
-                <span className="w-full h-full max-h-56 border-2 border-[#d8c4a0]/80 bg-[#f6ebd4] p-1 shadow-md overflow-hidden block">
+                <span
+                  className={`border-2 border-[#d8c4a0]/80 bg-[#f6ebd4] p-1 shadow-md overflow-hidden block ${
+                    book.coverSquare ? 'w-full aspect-square' : 'w-full h-full'
+                  }`}
+                >
                   <img
                     src={book.coverImage}
                     alt=""
@@ -110,7 +118,7 @@ function BookSpine({
                   />
                 </span>
               ) : (
-                <span className="w-full h-full max-h-52 border-2 border-[#d8c4a0]/75 bg-[#f5ead4]/95 p-3 flex flex-col items-center justify-center gap-2 shadow-inner">
+                <span className="w-full h-full border-2 border-[#d8c4a0]/75 bg-[#f5ead4]/95 p-3 flex flex-col items-center justify-center gap-2 shadow-inner">
                   <span className="text-5xl">{book.coverEmoji}</span>
                   <span className="font-serif text-xs text-[#4a321d] leading-snug">
                     {book.subtitle}

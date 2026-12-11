@@ -1,4 +1,4 @@
-import { assets } from '../assets/assets';
+import { branding } from '../assets/assets';
 
 function Magazine() {
   return (
@@ -14,7 +14,7 @@ function Magazine() {
       >
         <div className="bg-[#2a1f15] flex items-center justify-center p-8 border-b border-[#3d2f1f]">
           <img
-            src={assets.cover1}
+            src={branding.magazineCover}
             alt="Cover of Literary Musings Volume 2 Issue 1"
             className="w-80 md:w-96 rounded-md shadow-2xl group-hover:scale-[1.02] transition-transform duration-300"
           />

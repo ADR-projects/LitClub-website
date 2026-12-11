@@ -13,7 +13,7 @@ function Shelf({ books, selectedBookId, isDimmed, onSelectBook }) {
         <ul
           role="list"
           aria-label="Club books on shelf"
-          className="shelf-row flex items-end justify-start xl:justify-center gap-1.5 md:gap-2 min-w-max mx-auto list-none p-0 m-0"
+          className="shelf-row flex items-end justify-start min-[1340px]:justify-center gap-1.5 md:gap-2 min-w-max mx-auto list-none p-0 m-0"
         >
           {books.map((book, index) => (
             <BookSpine
@@ -31,10 +31,10 @@ function Shelf({ books, selectedBookId, isDimmed, onSelectBook }) {
       </div>
 
       {/* Wooden shelf plank */}
-      <div className="library-wood-floor h-9 md:h-11 w-full" aria-hidden="true" />
+      <div className="library-wood-floor h-8 md:h-10 w-full" aria-hidden="true" />
 
-      {/* Lifted shelf under-space */}
-      <div className="library-under-shelf h-5 md:h-8 w-full" aria-hidden="true" />
+      {/* Slight lift beneath the wooden shelf */}
+      <div className="library-under-shelf h-2 md:h-3 w-full" aria-hidden="true" />
     </div>
   );
 }

@@ -67,12 +67,16 @@ function OpenBook({ book, phase, onClose }) {
                 </div>
 
                 {/* Illustration slot */}
-                <div className="flex-1 flex items-center justify-center my-2">
+                <div className="flex-1 flex items-center justify-center my-2 min-h-0">
                   {book.coverImage ? (
                     <img
                       src={book.coverImage}
                       alt={`${book.title} illustration`}
-                      className="max-h-44 md:max-h-56 w-auto rounded shadow-md border border-[#cbb793] object-cover"
+                      className={
+                        book.coverSquare
+                          ? 'w-52 h-52 md:w-60 md:h-60 rounded shadow-md border border-[#cbb793] object-cover'
+                          : 'max-h-56 md:max-h-72 w-auto max-w-full rounded shadow-md border border-[#cbb793] object-cover'
+                      }
                     />
                   ) : (
                     <div
@@ -103,12 +107,16 @@ function OpenBook({ book, phase, onClose }) {
                     GNIT Literary Club
                   </span>
 
-                  <div className="space-y-3.5 my-auto">
+                  <div className="space-y-3 my-auto">
                     {book.coverImage ? (
                       <img
                         src={book.coverImage}
                         alt=""
-                        className="w-28 h-36 mx-auto object-cover rounded-sm border border-textcolor/40 shadow-md"
+                        className={
+                          book.coverSquare
+                            ? 'w-44 h-44 md:w-52 md:h-52 mx-auto object-cover rounded-sm border border-textcolor/40 shadow-md'
+                            : 'w-44 h-60 md:w-48 md:h-64 mx-auto object-cover rounded-sm border border-textcolor/40 shadow-md'
+                        }
                       />
                     ) : (
                       <div
@@ -149,7 +157,7 @@ function OpenBook({ book, phase, onClose }) {
                   </div>
 
                   <p className="text-[11px] uppercase tracking-[0.25em] text-[#7a5c3a]">
-                    Volume {String(book.order).padStart(2, '0')} · {book.editionLabel}
+                    {book.editionLabel}
                   </p>
                 </div>
               </div>

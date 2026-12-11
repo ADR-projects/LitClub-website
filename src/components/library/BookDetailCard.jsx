@@ -18,9 +18,6 @@ function BookDetailCard({ book, isVisible, closeBtnRef, onClose }) {
       {/* Header row with title & close button */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-textcolor/80 mb-1">
-            Volume {String(book.order).padStart(2, '0')} · {book.editionLabel}
-          </p>
           <h2
             id="open-book-title"
             className="font-serif text-2xl md:text-3xl text-textcolor leading-tight"
@@ -77,7 +74,7 @@ function BookDetailCard({ book, isVisible, closeBtnRef, onClose }) {
         {book.quote}
       </blockquote>
 
-      {/* Actions & ESC hint */}
+      {/* Actions */}
       <div className="pt-1 flex flex-col gap-2.5">
         <div className="flex flex-wrap items-center gap-3">
           {book.external ? (
@@ -85,7 +82,7 @@ function BookDetailCard({ book, isVisible, closeBtnRef, onClose }) {
               href={book.ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 rounded-lg bg-textcolor hover:bg-[#d8ab04] text-primary font-semibold text-sm md:text-base px-5 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-textcolor"
+              className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 rounded bg-textcolor hover:bg-[#d8ab04] text-primary font-semibold text-sm md:text-base px-5 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-textcolor"
             >
               <span>{book.ctaLabel}</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -93,7 +90,7 @@ function BookDetailCard({ book, isVisible, closeBtnRef, onClose }) {
           ) : (
             <Link
               to={book.routeTo}
-              className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 rounded-lg bg-textcolor hover:bg-[#d8ab04] text-primary font-semibold text-sm md:text-base px-5 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-textcolor"
+              className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 rounded bg-textcolor hover:bg-[#d8ab04] text-primary font-semibold text-sm md:text-base px-5 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-textcolor"
             >
               <span>{book.ctaLabel}</span>
               <span aria-hidden="true">→</span>
@@ -103,16 +100,12 @@ function BookDetailCard({ book, isVisible, closeBtnRef, onClose }) {
           {book.external && book.routeTo && (
             <Link
               to={book.routeTo}
-              className="inline-flex items-center justify-center rounded-lg border border-ternary bg-statusbars/70 hover:bg-ternary/70 text-[#f5ebd6] text-xs md:text-sm px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-textcolor"
+              className="inline-flex items-center justify-center rounded border border-ternary bg-statusbars/70 hover:bg-ternary/70 text-[#f5ebd6] text-xs md:text-sm px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-textcolor"
             >
               {book.routeLabel || 'View Page'}
             </Link>
           )}
         </div>
-
-        <p className="text-[11px] tracking-wide text-subtext/70 text-center">
-          Press ESC to close
-        </p>
       </div>
     </aside>
   );

@@ -18,13 +18,13 @@ function SubPageLayout({ children }) {
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-lg border border-ternary/80 bg-primary/50 px-4 py-2 text-sm md:text-base uppercase tracking-wider text-textcolor hover:bg-ternary/60 hover:text-[#f5ebd6] transition-colors"
+            className="inline-flex items-center gap-2 rounded border border-ternary/80 bg-primary/50 px-4 py-2 text-sm md:text-base uppercase tracking-wider text-textcolor hover:bg-ternary/60 hover:text-[#f5ebd6] transition-colors"
           >
             <span aria-hidden="true">←</span>
             <span>Back to Shelf</span>
           </Link>
           <span className="font-serif text-xl md:text-2xl text-textcolor">
-            Literary Club · GNIT
+            Literary Club - GNIT
           </span>
         </div>
       </header>

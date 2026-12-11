@@ -75,8 +75,8 @@
 .book-spine-item {
   --stagger-step: 65ms;
   --hover-turn-duration: 680ms;
-  --spine-w: 92px;
-  --cover-w: 260px;
+  --spine-w: 90px;
+  --cover-w: 248px;
   position: relative;
   width: var(--spine-w);
   transform-style: preserve-3d;
@@ -120,8 +120,9 @@
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px);
   box-shadow:
     inset 1px 0 1px rgba(255, 240, 210, 0.22),
-    inset -2px 0 5px rgba(0, 0, 0, 0.42),
-    3px 0 6px rgba(0, 0, 0, 0.45);
+    inset -2px 0 5px rgba(0, 0, 0, 0.5),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    3px 0 6px rgba(0, 0, 0, 0.5);
 }
 
 /* Top white page-block bevel on spine & turned cover */
@@ -446,4 +447,58 @@
   width: 30px;
   background: linear-gradient(270deg, rgba(43, 26, 16, 0.24) 0%, rgba(43, 26, 16, 0.08) 45%, transparent 100%);
   pointer-events: none;
+}
+
+/* Warm golden glow & slow candlelit flicker on Literary Club heading */
+.literary-heading-glow {
+  text-shadow:
+    0 0 12px rgba(254, 224, 118, 0.655),
+    0 0 28px rgb(255, 236, 149);
+}
+
+@keyframes heading-slow-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 14px rgba(255, 216, 77, 0.65),
+      0 0 32px rgba(239, 191, 4, 0.42),
+      0 0 54px rgba(239, 191, 4, 0.22);
+  }
+  22% {
+    opacity: 0.94;
+    text-shadow:
+      0 0 10px rgba(255, 216, 77, 0.45),
+      0 0 22px rgba(239, 191, 4, 0.26);
+  }
+  27% {
+    opacity: 0.99;
+    text-shadow:
+      0 0 16px rgba(255, 216, 77, 0.68),
+      0 0 34px rgba(239, 191, 4, 0.44);
+  }
+  56% {
+    opacity: 0.87;
+    text-shadow:
+      0 0 8px rgba(255, 216, 77, 0.35),
+      0 0 18px rgba(239, 191, 4, 0.2);
+  }
+  63% {
+    opacity: 0.98;
+    text-shadow:
+      0 0 15px rgba(255, 216, 77, 0.62),
+      0 0 30px rgba(239, 191, 4, 0.38);
+  }
+  84% {
+    opacity: 0.91;
+    text-shadow:
+      0 0 11px rgba(255, 216, 77, 0.48),
+      0 0 24px rgba(239, 191, 4, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .literary-heading-glow {
+    animation: heading-slow-flicker 6.5s ease-in-out infinite;
+  }
 }
