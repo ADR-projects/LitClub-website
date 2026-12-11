@@ -92,19 +92,24 @@
   --stagger-step: 65ms;
   --hover-turn-duration: 680ms;
   --spine-w: 90px;
+  --active-spine-w: var(--spine-w);
   --cover-w: 248px;
   position: relative;
-  width: var(--spine-w);
+  width: var(--active-spine-w);
   transform-style: preserve-3d;
   transition: width var(--hover-turn-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 @media (max-width: 767px) {
   .book-spine-item {
-    width: calc(var(--spine-w) * 0.8);
+    --active-spine-w: calc(var(--spine-w) * 0.8);
   }
-  .book-spine-btn {
-    width: calc(var(--spine-w) * 0.8);
+}
+
+@media (min-width: 768px) {
+  .book-spine-item {
+    --active-spine-w: calc(var(--spine-w) * 1.14);
+    --cover-w: 272px;
   }
 }
 
@@ -127,7 +132,7 @@
 .book-spine-btn {
   position: relative;
   display: block;
-  width: var(--spine-w);
+  width: var(--active-spine-w);
   flex-shrink: 0;
   transform-style: preserve-3d;
   transform-origin: left center;
@@ -217,13 +222,13 @@
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .book-spine-item:hover .book-spine-btn,
   .book-spine-item:focus-within .book-spine-btn {
-    transform: translateZ(calc(var(--spine-w) * -0.92)) rotateY(-90deg);
+    transform: translateZ(calc(var(--active-spine-w) * -0.92)) rotateY(-90deg);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: none) {
   .book-spine-btn:focus-visible {
-    transform: translateZ(calc(var(--spine-w) * -0.92)) rotateY(-90deg);
+    transform: translateZ(calc(var(--active-spine-w) * -0.92)) rotateY(-90deg);
   }
   .book-spine-btn:active {
     transform: scale(0.97);
@@ -320,37 +325,37 @@
   transition: transform var(--open-duration, 680ms) cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Desktop: bigger 2-page spread with exact reserved width so detail card never overlaps */
+/* Desktop: wider 2-page spread with exact reserved width so detail card never overlaps */
 @media (min-width: 768px) {
   .open-book-stage {
-    width: 680px;
+    width: 720px;
     display: flex;
     justify-content: center;
     flex-shrink: 0;
   }
 
   .open-book-body {
-    width: 340px;
-    height: 485px;
+    width: 360px;
+    height: 495px;
   }
 
   .open-book-stage.is-open .open-book-body {
-    transform: translateX(170px);
+    transform: translateX(180px);
   }
 }
 
 @media (min-width: 1024px) {
   .open-book-stage {
-    width: 720px;
+    width: 770px;
   }
 
   .open-book-body {
-    width: 360px;
-    height: 510px;
+    width: 385px;
+    height: 520px;
   }
 
   .open-book-stage.is-open .open-book-body {
-    transform: translateX(180px);
+    transform: translateX(192.5px);
   }
 }
 

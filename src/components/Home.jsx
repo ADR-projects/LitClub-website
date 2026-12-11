@@ -197,25 +197,25 @@ function Home() {
 
         {/* Centered club heading with logo beside title */}
         <header
-          className={`relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-2 text-center transition-opacity duration-300 ${
+          className={`relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-1 pb-5 md:pb-7 text-center transition-opacity duration-300 ${
             isOverlayOpen ? 'opacity-25' : 'opacity-100'
           }`}
         >
-          <p className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.28em] sm:tracking-[0.35em] text-[#f5ebd6]/90 mb-2">
-           Home of All Bookworms @ GNIT
-          </p>
-          <div className="flex items-center justify-center gap-3 sm:gap-5 mb-2">
+          {/* <p className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.28em] sm:tracking-[0.35em] text-[#f5ebd6]/90 mb-2">
+            Home of all bookworms @ GNIT
+          </p> */}
+          <div className="flex items-center justify-center gap-3 sm:gap-5 mb-5 sm:mb-6 md:mb-7">
             <img
               src={branding.logo}
               alt="GNIT Literary Club logo"
               className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-md object-cover"
             />
-            <h1 className="literary-heading-glow text-4xl sm:text-6xl md:text-7xl font-serif tracking-wide text-[#ffd84d]">
+            <h1 className="font-handwritten literary-heading-glow text-3xl sm:text-5xl md:text-6xl leading-[1.5] tracking-wide text-[#ffd84d]">
               Literary Club
             </h1>
           </div>
           <p className="text-xs sm:text-sm md:text-base text-[#ead8b8]/95 max-w-xl mx-auto">
-            A bookshelf for you to explore our club, magazine, team, and events.
+            Home of all Bookworms @ GNIT. Here's a bookshelf for you to explore our club, magazine, team, and events.
           </p>
           <p className="sm:hidden text-[11px] text-subtext/75 tracking-wide mt-2">
             Built by{' '}

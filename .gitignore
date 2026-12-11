@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Assets (keep assets.js code tracked)
+src/assets/**
+!src/assets/
+!src/assets/assets.js
+public/library/
+src/books/

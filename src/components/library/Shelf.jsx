@@ -10,7 +10,7 @@ function Shelf({ books, selectedBookId, isDimmed, onSelectBook }) {
     >
       {/* Mobile swipe hint */}
       <p className="md:hidden text-[11px] uppercase tracking-[0.22em] text-subtext/70 text-center pb-1">
-        Swipe shelf to browse · Tap a book
+        Swipe shelf to browse, then Tap a book
       </p>
 
       {/* Horizontal shelf row (scroll-snapped on phones, centered on wide screens) */}
@@ -18,7 +18,7 @@ function Shelf({ books, selectedBookId, isDimmed, onSelectBook }) {
         <ul
           role="list"
           aria-label="Club books on shelf"
-          className="shelf-row flex items-end justify-start min-[1340px]:justify-center gap-1.5 md:gap-2 min-w-max mx-auto list-none p-0 m-0"
+          className="shelf-row flex items-end justify-start min-[1420px]:justify-center gap-1.5 md:gap-2 min-w-max mx-auto list-none p-0 m-0"
         >
           {books.map((book, index) => (
             <BookSpine

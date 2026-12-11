@@ -17,3 +17,7 @@
    display: none;  /* Chrome, Safari and Opera */
  }
 
+ .font-handwritten {
+   font-family: "Homemade Apple", cursive;
+ }
+
