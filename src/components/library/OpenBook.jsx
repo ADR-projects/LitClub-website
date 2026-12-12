@@ -44,7 +44,7 @@ function OpenBook({ book, phase, onClose }) {
       }}
     >
       {/* Left-center 3D book spread + right-side detail card */}
-      <div className="open-book-layout w-full max-w-7xl flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 lg:gap-8 pointer-events-none my-auto pb-[48dvh] md:pb-0">
+      <div className="open-book-layout w-full max-w-7xl flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 lg:gap-8 pointer-events-none my-auto pb-[46dvh] md:pb-0">
         <div
           className={`open-book-stage pointer-events-auto ${
             isCoverOpen ? 'is-open' : ''
@@ -69,15 +69,15 @@ function OpenBook({ book, phase, onClose }) {
                 {/* Illustration slot */}
                 <div className="flex-1 flex items-center justify-center my-1 md:my-2 min-h-0">
                   {book.coverImages?.length > 1 ? (
-                    <div className="grid grid-cols-2 gap-2.5 md:gap-3 w-full max-w-[240px] md:max-w-[300px]">
+                    <div className="grid grid-cols-2 gap-2 md:gap-3 w-full max-w-[195px] sm:max-w-[230px] md:max-w-[300px]">
                       {book.coverImages.map((img) => (
                         <div key={img.name} className="flex flex-col items-center">
                           <img
                             src={img.src}
                             alt={img.name}
-                            className="w-full aspect-[3/4] rounded shadow-md border border-[#cbb793] object-cover object-top"
+                            className="w-full aspect-square md:aspect-[3/4] rounded shadow-md border border-[#cbb793] object-cover object-top"
                           />
-                          <span className="mt-1 text-[10px] md:text-xs font-serif text-[#4a321d] text-center leading-tight">
+                          <span className="mt-1 text-[9px] sm:text-[10px] md:text-xs font-serif text-[#4a321d] text-center leading-tight">
                             {img.name}
                           </span>
                         </div>

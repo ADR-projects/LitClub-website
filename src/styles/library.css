@@ -325,8 +325,8 @@
 
 .open-book-body {
   position: relative;
-  width: min(285px, 84vw);
-  height: clamp(245px, 38dvh, 330px);
+  width: min(295px, 86vw);
+  height: clamp(295px, 44dvh, 370px);
   transform-style: preserve-3d;
   transition: transform var(--open-duration, 680ms) cubic-bezier(0.25, 0.8, 0.25, 1);
 }

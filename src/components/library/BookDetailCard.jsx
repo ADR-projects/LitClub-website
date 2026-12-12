@@ -10,7 +10,7 @@ function BookDetailCard({ book, isVisible, closeBtnRef, onClose }) {
         '--card-delay': `${LIBRARY_TIMINGS.cardRevealDelayMs}ms`,
         '--card-duration': `${LIBRARY_TIMINGS.cardFadeDurationMs}ms`,
       }}
-      className={`book-detail-card pointer-events-auto w-full md:w-[400px] lg:w-[435px] shrink-0 rounded-2xl border border-ternary/85 bg-[#160f0a]/95 backdrop-blur-md text-subtext shadow-2xl p-5 md:p-7 flex flex-col gap-3 md:gap-4 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:rounded-b-none max-md:max-h-[46dvh] max-md:overflow-y-auto ${
+      className={`book-detail-card pointer-events-auto w-full md:w-[400px] lg:w-[435px] shrink-0 rounded-2xl border border-ternary/85 bg-[#160f0a]/95 backdrop-blur-md text-subtext shadow-2xl p-5 md:p-7 flex flex-col gap-3 md:gap-4 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:rounded-b-none max-md:max-h-[44dvh] max-md:overflow-y-auto ${
         isVisible ? 'is-visible' : ''
       }`}
       onClick={(event) => event.stopPropagation()}
