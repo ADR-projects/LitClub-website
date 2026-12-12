@@ -68,7 +68,22 @@ function OpenBook({ book, phase, onClose }) {
 
                 {/* Illustration slot */}
                 <div className="flex-1 flex items-center justify-center my-1 md:my-2 min-h-0">
-                  {book.coverImage ? (
+                  {book.coverImages?.length > 1 ? (
+                    <div className="grid grid-cols-2 gap-2.5 md:gap-3 w-full max-w-[240px] md:max-w-[300px]">
+                      {book.coverImages.map((img) => (
+                        <div key={img.name} className="flex flex-col items-center">
+                          <img
+                            src={img.src}
+                            alt={img.name}
+                            className="w-full aspect-[3/4] rounded shadow-md border border-[#cbb793] object-cover object-top"
+                          />
+                          <span className="mt-1 text-[10px] md:text-xs font-serif text-[#4a321d] text-center leading-tight">
+                            {img.name}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : book.coverImage ? (
                     <img
                       src={book.coverImage}
                       alt={`${book.title} illustration`}
@@ -108,7 +123,18 @@ function OpenBook({ book, phase, onClose }) {
                   </span>
 
                   <div className="space-y-3 my-auto">
-                    {book.coverImage ? (
+                    {book.coverImages?.length > 1 ? (
+                      <div className="grid grid-cols-2 gap-2.5 w-full max-w-[260px] mx-auto">
+                        {book.coverImages.map((img) => (
+                          <img
+                            key={img.name}
+                            src={img.src}
+                            alt=""
+                            className="w-full aspect-[3/4] object-cover object-top rounded-sm border border-textcolor/40 shadow-md"
+                          />
+                        ))}
+                      </div>
+                    ) : book.coverImage ? (
                       <img
                         src={book.coverImage}
                         alt=""

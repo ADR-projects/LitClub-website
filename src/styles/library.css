@@ -280,7 +280,13 @@
 .open-book-backdrop {
   background: rgba(10, 7, 5, 0.66);
   backdrop-filter: blur(5px);
-  transition: opacity 320ms ease;
+  transition: opacity 280ms ease;
+}
+
+@starting-style {
+  .open-book-backdrop {
+    opacity: 0;
+  }
 }
 
 .open-book-backdrop.is-exiting {
@@ -306,7 +312,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   .open-book-stage.is-pulling {
     animation: book-pull-from-shelf var(--pull-duration, 540ms) cubic-bezier(0.25, 0.8, 0.25, 1) both;
   }
@@ -421,11 +427,55 @@
   }
 }
 
-/* Mobile: single-page reveal */
-@media (max-width: 767px) {
-  .open-book-stage.is-open .book-cover-leaf {
+/* Mobile: skip 3D cover flip and use a smooth single-page + bottom-sheet entrance/exit */
+@keyframes mobile-page-enter {
+  from {
     opacity: 0;
-    pointer-events: none;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mobile-sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .book-cover-leaf {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .open-book-stage.is-open {
+    animation: mobile-page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .open-book-stage.is-returning {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    transition: opacity 240ms ease, transform 240ms ease;
+  }
+
+  .book-detail-card.is-visible {
+    animation: mobile-sheet-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition-delay: 0ms;
+  }
+
+  .open-book-backdrop.is-exiting .book-detail-card {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 220ms ease, transform 220ms ease;
   }
 }
 

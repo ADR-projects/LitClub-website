@@ -99,13 +99,25 @@ function BookSpine({
               {book.title}
             </span>
 
-            {/* Cover illustration slot (square when book.coverSquare is set, tall portrait otherwise) */}
+            {/* Cover illustration slot (supports dual photos, square, or tall portrait) */}
             <span
               className={`my-2.5 flex-1 min-h-0 flex justify-center ${
-                book.coverSquare ? 'items-center' : 'items-stretch'
+                book.coverSquare || book.coverImages?.length > 1 ? 'items-center' : 'items-stretch'
               }`}
             >
-              {book.coverImage ? (
+              {book.coverImages?.length > 1 ? (
+                <span className="w-full border-2 border-[#d8c4a0]/80 bg-[#f6ebd4] p-1.5 shadow-md grid grid-cols-2 gap-1.5">
+                  {book.coverImages.map((img) => (
+                    <span key={img.name} className="aspect-[3/4] overflow-hidden bg-[#2a1f15] block">
+                      <img
+                        src={img.src}
+                        alt=""
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </span>
+                  ))}
+                </span>
+              ) : book.coverImage ? (
                 <span
                   className={`border-2 border-[#d8c4a0]/80 bg-[#f6ebd4] p-1 shadow-md overflow-hidden block ${
                     book.coverSquare ? 'w-full aspect-square' : 'w-full h-full'

@@ -32,6 +32,7 @@ import clubUnveilingPoster from './announcements/poster.png';
 
 // People
 import facultyCoordinatorImg from './people/ib.jpg';
+import facultyCoordinator2Img from './people/ip.jpeg';
 import coreTeamCover from './people/core-team.png';
 import adrijaCoreImg from './people/adr-core.jpeg';
 import tirtharajCoreImg from './people/tirtha-core.jpeg';
@@ -219,10 +220,16 @@ export const announcements = [
 
 export const faculty = [
   {
+    name: 'Ipsita Chakrabarty',
+    imgLink: facultyCoordinator2Img,
+    designation: 'Department of Applied Sciences and Humanities',
+    position: 'Faculty Coordinator',
+  },
+  {
     name: 'Dr. Indrajit Bose',
     imgLink: facultyCoordinatorImg,
     designation: 'HOD, Department of Applied Sciences and Humanities',
-    position: 'Faculty Coordinator',
+    position: 'Ex-Faculty Coordinator',
   },
 ];
 

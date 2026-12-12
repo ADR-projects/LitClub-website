@@ -23,13 +23,16 @@ function Home() {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const isMobileViewport = () =>
+    typeof window !== 'undefined' && window.innerWidth < 768;
+
   const handleSelectBook = useCallback(
     (book) => {
       clearTimers();
       lastTriggerRef.current = document.activeElement;
       setActiveBook(book);
 
-      if (prefersReducedMotion()) {
+      if (prefersReducedMotion() || isMobileViewport()) {
         setPhase('open');
         return;
       }
@@ -55,6 +58,17 @@ function Home() {
       setActiveBook(null);
       setPhase('idle');
       requestAnimationFrame(() => lastTriggerRef.current?.focus());
+      return;
+    }
+
+    if (isMobileViewport()) {
+      setPhase('returning');
+      const mobileCloseTimer = setTimeout(() => {
+        setActiveBook(null);
+        setPhase('idle');
+        requestAnimationFrame(() => lastTriggerRef.current?.focus());
+      }, 280);
+      timersRef.current.push(mobileCloseTimer);
       return;
     }
 
